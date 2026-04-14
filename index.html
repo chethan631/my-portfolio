@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Portfolio</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+
+            background: linear-gradient(to right, #74ebd5, #9face6);
+        }
+
+        #main {
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+            width: 300px;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .card.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin: 10px 0;
+        }
+
+        p {
+            color: gray;
+            font-size: 14px;
+        }
+
+        .socials {
+            margin-top: 15px;
+        }
+
+        .socials a {
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        /* 🌙 Dark Mode */
+        .dark {
+            background: #222 !important;
+            color: white;
+        }
+
+        .dark .card {
+            background: #333;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Start Screen -->
+    <div id="main">
+        <h2>Welcome to My Profile</h2>
+        <button onclick="showProfile()">Click Me</button>
+    </div>
+
+    <!-- Profile Card -->
+    <div id="profileContainer"></div>
+
+    <script>
+        function showProfile() {
+            // Change background
+            document.body.style.background = "#f5f5f5";
+
+            // Hide intro
+            document.getElementById("main").style.display = "none";
+
+            // Show card
+            document.getElementById("profileContainer").innerHTML = `
+                <div class="card" id="card">
+                    <img src="Image/image.jpg">
+                    <h2>Chethxn_25</h2>
+                    <p>Chethan Mulimani 💻</p>
+
+                    <div class="socials">
+                        <a href="https://instagram.com" target="_blank">📸</a>
+                        <a href="mailto:youremail@gmail.com">📧</a>
+                        <a href="tel:1234567890">📱</a>
+                    </div>
+
+                    <br>
+                    <button onclick="toggleDark()">🌙 Dark Mode</button>
+                </div>
+            `;
+
+            // Animation
+            setTimeout(() => {
+                document.getElementById("card").classList.add("show");
+            }, 100);
+        }
+
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+</body>
+</html>
